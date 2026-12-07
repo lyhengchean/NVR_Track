@@ -120,7 +120,7 @@ a.btn{color:var(--ink);text-decoration:none}
 .dot.ok{background:var(--ok)}.dot.warn{background:var(--gaps)}.dot.crit{background:var(--stopped)}.dot.info{background:var(--offrec)}.dot.violet{background:var(--failed)}
 
 /* Toolbar */
-.toolbar{position:sticky;top:60px;z-index:15;margin:22px -28px 0;padding:12px 28px;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid transparent}
+.toolbar{position:static;z-index:15;margin:22px -28px 0;padding:12px 28px;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid transparent}
 .toolbar.stuck{border-bottom-color:var(--line)}
 .tools{display:grid;grid-template-columns:minmax(220px,1.7fr) repeat(5,minmax(120px,1fr));gap:8px}
 .field{position:relative;min-width:0}
@@ -214,6 +214,7 @@ tbody tr:hover td{background:color-mix(in srgb,var(--accent) 5%,var(--panel))}
 .cam thead th:first-child{z-index:4;background:var(--panel-2)}
 .cam td:nth-child(2){white-space:normal;min-width:180px;max-width:260px;overflow-wrap:anywhere;font-weight:560}
 .cam td.why{white-space:normal;min-width:260px;max-width:420px;color:var(--ink-2)}
+.cam tbody tr:hover td:first-child{background:color-mix(in srgb,var(--accent) 5%,var(--panel))}
 .cam tr.hit td{background:var(--accent-soft)!important}
 .cam tr.sev-critical td:first-child{box-shadow:inset 3px 0 0 var(--stopped)}
 .cam tr.sev-warning td:first-child{box-shadow:inset 3px 0 0 var(--gaps)}
@@ -256,17 +257,24 @@ footer{margin:30px 0 40px;font-size:12.5px;color:var(--muted);max-width:110ch}
 #tip.on{opacity:1;transform:none}
 #tip b{display:block;font-size:12.5px}
 
-@media (max-width:1280px){
+@media (min-width:1281px) and (min-height:760px){.toolbar{position:sticky;top:61px}}
+@media (max-width:1000px){
+  .brand p,.freshness .detail{display:none}
   .tools{grid-template-columns:repeat(3,minmax(0,1fr))}
   .tools .field{grid-column:span 3}
   .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
   .facts section:nth-child(3){border-left:0}
   .facts section:nth-child(n+3){border-top:1px solid var(--line-2)}
 }
+@media (max-width:900px){.btn .label{display:none}.btn.primary#refresh{width:36px;padding:0;justify-content:center}}
 @media (max-width:760px){
   .wrap{padding:0 16px}
   .toolbar{margin:18px -16px 0;padding:10px 16px;position:static}
-  .topbar .wrap{gap:10px}
+  .topbar{position:static}
+  .topbar .wrap{gap:4px 8px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+  .brand{flex:1 1 auto;min-width:max-content}
+  .freshness{order:9;flex:1 0 100%;text-align:left}
+  .legend button[disabled]{display:none}
   .brand p,.freshness .detail{display:none}
   .freshness strong{font-size:12px;font-weight:600}
   .nvr,.drawer,.cam tr{scroll-margin-top:72px}
@@ -283,7 +291,6 @@ footer{margin:30px 0 40px;font-size:12.5px;color:var(--muted);max-width:110ch}
   .cell{width:13px;height:13px}
   .btn .label{display:none}
   .scan-chip{max-width:42vw}
-  .btn.primary{width:36px;padding:0;justify-content:center}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .pill.PICTURE_OK{background:var(--ok-soft);color:var(--ok-text)}
